@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Terreno en Regla — Reel A → B → C · 1080×1920 editable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:        #0F2A1F;
+    --green-deep:   #0B1F17;
+    --green-mid:    #13362A;
+    --cream:        #F4EFE3;
+    --paper:        #FBF7EC;
+    --ink:          #0B1812;
+    --ink-soft:     #3B433D;
+    --terracotta:   #C25A2C;
+    --terracotta-d: #A14820;
+    --amber:        #E8C9A4;
+    --mp:           #00A6E0;
+    --mp-deep:      #0089B7;
+  }
+  html, body { margin: 0; padding: 0; background: #efece6; font-family: 'Inter', system-ui; color: #0B1812; }
+  * { box-sizing: border-box; }
+  [contenteditable]:focus { outline: 2px dashed var(--terracotta); outline-offset: 4px; border-radius: 2px; }
+
+  .wrap { max-width: 540px; margin: 0 auto; padding: 28px 20px 80px; }
+  .head h1 { font-family: 'Instrument Serif', serif; font-size: 36px; line-height: 1.05; letter-spacing: -0.01em; margin: 0; color: var(--green); }
+  .head p { font-family: 'Inter'; font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin: 8px 0 0; }
+  .head .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); background: rgba(194,90,44,0.1); padding: 6px 10px; border-radius: 999px; margin-top: 12px; }
+
+  /* Stage — 9:16 reel */
+  .stage-shell { position: relative; margin-top: 16px; background: #FFF; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px -20px rgba(0,0,0,0.45); max-width: 380px; margin-left: auto; margin-right: auto; }
+  .stage-aspect { width: 100%; aspect-ratio: 1080 / 1920; position: relative; overflow: hidden; background: #FFFFFF; }
+  .stage-frame { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; transform-origin: top left; background: #FFFFFF; }
+
+  /* Scenes — each 1080×1920 with a small WHITE BORDER around the inner post box */
+  .scene {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1920px;
+    opacity: 0;
+    transition: opacity 1000ms cubic-bezier(.45,.05,.55,.95);
+    pointer-events: none;
+    padding: 30px; /* small white frame on all sides */
+    background: #FFFFFF;
+  }
+  .scene.is-on { opacity: 1; pointer-events: auto; }
+  .scene { pointer-events: none; }
+  .scene [contenteditable="true"] { pointer-events: auto; cursor: text; }
+
+  /* Inner post box — fills (1080-60)×(1920-60) = 1020×1860 */
+  .post {
+    width: 100%; height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 60px 56px;
+  }
+
+  /* ──────────── POST A — verde editorial ──────────── */
+  .post.a { background: var(--green); color: var(--cream); }
+  .post.a .topo { position: absolute; inset: 0; opacity: 0.07; pointer-events: none; }
+  .post.a .top  { position: relative; display: flex; justify-content: space-between; align-items: center; }
+  .post.a .badge { width: 80px; height: 80px; border-radius: 18px; background: var(--cream); color: var(--green); display: grid; place-items: center; font-family: 'Manrope'; font-weight: 800; font-size: 26px; letter-spacing: 0.04em; }
+  .post.a .meta  { font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.22em; color: rgba(244,239,227,0.7); text-transform: uppercase; }
+  .post.a .meta .ln { display: inline-block; width: 54px; height: 2px; background: var(--terracotta); margin-right: 18px; vertical-align: middle; }
+  .post.a .mid { position: relative; margin-top: auto; margin-bottom: auto; }
+  .post.a .h1  { font-family: 'Instrument Serif', serif; font-size: 140px; line-height: 0.94; letter-spacing: -0.025em; color: var(--cream); }
+  .post.a .h1 em { font-style: italic; color: var(--amber); }
+  .post.a .list { margin-top: 36px; display: flex; flex-direction: column; gap: 4px; }
+  .post.a .item { display: flex; align-items: center; gap: 18px; font-family: 'Instrument Serif', serif; font-size: 36px; color: var(--cream); border-bottom: 1px solid rgba(244,239,227,0.22); padding: 16px 0; }
+  .post.a .item:first-child { border-top: 1px solid rgba(244,239,227,0.22); }
+  .post.a .item .n { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--terracotta); letter-spacing: 0.06em; min-width: 52px; }
+  .post.a .item .arr { color: var(--terracotta); font-size: 30px; }
+  .post.a .cta-row { position: relative; display: flex; align-items: center; gap: 24px; margin-top: 36px; }
+  .post.a .cta { background: var(--terracotta); color: var(--paper); padding: 22px 36px; border-radius: 100px; font-family: 'Inter'; font-weight: 600; font-size: 24px; display: inline-flex; align-items: center; gap: 22px; box-shadow: 0 18px 44px -16px var(--terracotta-d); }
+  .post.a .cta .b { width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,0.2); display: inline-grid; place-items: center; }
+  .post.a .cta-side { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; color: rgba(244,239,227,0.6); text-transform: uppercase; }
+
+  /* ──────────── POST B — crema · Transferencias electronicas ──────────── */
+  .post.b { background: var(--cream); color: var(--ink); font-family: 'Manrope', 'Inter', system-ui; }
+  .post.b .blue-wash { position: absolute; right: -200px; top: -200px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(0,166,224,0.22), transparent 70%); pointer-events: none; }
+  .post.b .hdr { display: flex; justify-content: space-between; align-items: center; position: relative; }
+  .post.b .hdr .l { display: flex; align-items: center; gap: 22px; }
+  .post.b .badge { width: 72px; height: 72px; border-radius: 16px; background: var(--green); color: var(--cream); display: grid; place-items: center; font-family: 'Manrope'; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; }
+  .post.b .brand-name { font-family: 'Instrument Serif', serif; font-size: 34px; color: var(--green); letter-spacing: -0.005em; }
+  .post.b .brand-sub  { font-family: 'JetBrains Mono', monospace; font-size: 14px; margin-top: 6px; letter-spacing: 0.16em; color: var(--ink-soft); text-transform: uppercase; }
+  .post.b .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: var(--green); color: var(--cream); font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .post.b .pill .dot { width: 12px; height: 12px; border-radius: 6px; background: #7BC68A; }
+  .post.b .label { font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.22em; color: var(--terracotta); text-transform: uppercase; margin-top: 44px; }
+  .post.b .label .ln { display: inline-block; width: 54px; height: 2px; background: var(--terracotta); margin-right: 18px; vertical-align: middle; }
+  .post.b .h1 { font-family: 'Instrument Serif', serif; font-size: 116px; line-height: 0.96; letter-spacing: -0.025em; color: var(--green); margin-top: 18px; }
+  .post.b .h1 em { font-style: italic; color: var(--terracotta); }
+  .post.b .mp-card { margin-top: 36px; background: #FFF; border-radius: 24px; padding: 32px; box-shadow: 0 26px 64px -24px rgba(0,166,224,0.35), 0 0 0 1.5px rgba(0,166,224,0.2); position: relative; }
+  .post.b .mp-top { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+  .post.b .mp-brand { display: flex; align-items: center; gap: 22px; }
+  .post.b .mp-circle { width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5BCEF2, var(--mp) 65%, var(--mp-deep)); display: grid; place-items: center; box-shadow: inset 0 -8px 16px rgba(0,0,0,0.15); }
+  .post.b .mp-meta-1 { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.18em; color: var(--ink-soft); text-transform: uppercase; margin-bottom: 6px; }
+  .post.b .mp-name   { font-family: 'Manrope'; font-weight: 800; font-size: 38px; color: var(--mp); letter-spacing: -0.01em; line-height: 1; word-break: break-word; }
+  .post.b .chips { display: flex; gap: 14px; justify-content: center; }
+  .post.b .chip  { width: 92px; height: 92px; border-radius: 22px; background: var(--green); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; }
+  .post.b .chip .v { font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
+  .post.b .chip .k { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; margin-top: 6px; color: var(--amber); }
+  .post.b .mp-foot { margin-top: 32px; padding-top: 28px; border-top: 1px dashed rgba(0,166,224,0.45); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .post.b .mp-foot .t { font-family: 'Inter'; font-size: 22px; color: var(--green); font-weight: 500; line-height: 1.35; }
+  .post.b .mp-foot .t strong { color: var(--terracotta); }
+  .post.b .mp-foot .pin { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: var(--ink-soft); text-transform: uppercase; }
+  .post.b .ctaRow { margin-top: auto; padding-top: 44px; }
+  .post.b .cta { background: var(--terracotta); color: var(--paper); padding: 22px 32px; border-radius: 18px; font-family: 'Manrope'; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 18px 44px -16px var(--terracotta-d); }
+  .post.b .cta .b { width: 42px; height: 42px; border-radius: 21px; background: rgba(255,255,255,0.22); display: inline-grid; place-items: center; }
+
+  /* ──────────── POST C — verde profundo · tipográfico ──────────── */
+  .post.c { background: var(--green-deep); color: var(--cream); }
+  .post.c .grid { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(244,239,227,0.08) 1.6px, transparent 0); background-size: 32px 32px; pointer-events: none; }
+  .post.c .topbar { position: relative; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(244,239,227,0.2); padding-bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,239,227,0.7); }
+  .post.c .topbar .l { display: flex; gap: 24px; }
+  .post.c .topbar .open { color: var(--terracotta); }
+  .post.c .meta { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.22em; color: var(--terracotta); text-transform: uppercase; }
+  .post.c .meta .ln { display: inline-block; width: 54px; height: 2px; background: var(--terracotta); margin-right: 18px; vertical-align: middle; }
+  .post.c .h1 { margin-top: 18px; font-family: 'Instrument Serif', serif; font-size: 200px; line-height: 0.86; letter-spacing: -0.04em; color: var(--cream); }
+  .post.c .h1 em { font-style: italic; color: var(--amber); }
+  .post.c .idx-hdr { margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.18em; color: rgba(244,239,227,0.55); text-transform: uppercase; display: flex; justify-content: space-between; }
+  .post.c .row { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 20px; padding: 16px 0; border-top: 1px solid rgba(244,239,227,0.2); }
+  .post.c .row:last-of-type { border-bottom: 1px solid rgba(244,239,227,0.2); }
+  .post.c .row .ri { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px; color: var(--terracotta); }
+  .post.c .row .rt { font-family: 'Inter'; font-weight: 600; font-size: 30px; color: var(--cream); letter-spacing: -0.005em; }
+  .post.c .row .rm { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(244,239,227,0.6); letter-spacing: 0.16em; }
+  .post.c .mp-note { margin-top: 22px; padding: 16px 20px; border: 1.5px solid rgba(0,166,224,0.5); border-radius: 18px; background: rgba(0,166,224,0.08); display: flex; align-items: center; gap: 22px; }
+  .post.c .mp-note .ico { width: 44px; height: 44px; border-radius: 22px; background: var(--mp); display: grid; place-items: center; flex-shrink: 0; }
+  .post.c .mp-note .t { font-family: 'Inter'; font-size: 18px; color: var(--cream); line-height: 1.35; }
+  .post.c .mp-note .t strong { color: var(--mp); }
+  .post.c .mp-note .t .amber { color: var(--amber); }
+  .post.c .ctaRow { margin-top: auto; padding-top: 32px; }
+  .post.c .cta { background: var(--terracotta); color: var(--paper); padding: 24px 32px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 22px 44px -16px rgba(217,98,46,0.6); }
+  .post.c .cta .k { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.2em; color: rgba(251,247,236,0.78); text-transform: uppercase; }
+  .post.c .cta .v { font-family: 'Instrument Serif', serif; font-size: 32px; line-height: 1; margin-top: 6px; color: var(--paper); }
+  .post.c .cta .arr { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: var(--paper); }
+
+  /* ─── shared phone footer (always visible on all 3 posts) ─── */
+  .post .phone-foot {
+    margin-top: 28px; padding-top: 24px;
+    border-top: 1px solid var(--foot-line, rgba(244,239,227,0.22));
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .post.a { --foot-line: rgba(244,239,227,0.22); }
+  .post.b { --foot-line: rgba(11,24,18,0.14); }
+  .post.c { --foot-line: rgba(244,239,227,0.22); }
+  .post .pf-l { display: flex; align-items: center; gap: 18px; }
+  .post .pf-name { font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: -0.005em; line-height: 1.1; }
+  .post .pf-site { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; margin-top: 6px; text-transform: uppercase; opacity: 0.7; }
+  .post .pf-r { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 18px; }
+  .post.a .pf-r, .post.c .pf-r { background: rgba(244,239,227,0.08); border: 1.5px solid rgba(244,239,227,0.25); }
+  .post.b .pf-r { background: rgba(15,42,31,0.06); border: 1.5px solid rgba(15,42,31,0.22); }
+  .post .pf-ico { width: 38px; height: 38px; border-radius: 19px; background: var(--terracotta); display: grid; place-items: center; flex-shrink: 0; }
+  .post .pf-call-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; opacity: 0.7; }
+  .post .pf-num { font-family: 'Manrope'; font-weight: 800; font-size: 22px; letter-spacing: -0.005em; }
+
+  /* Controls */
+  .controls { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  .btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--green); background: var(--paper); color: var(--green); cursor: pointer; }
+  .btn.primary { background: var(--terracotta); color: var(--cream); border-color: var(--terracotta); }
+  .btn.dark { background: var(--green); color: var(--cream); border-color: var(--green); }
+  .btn.toggle.on { background: var(--green); color: var(--cream); border-color: var(--green); }
+  .timeline { flex: 1; min-width: 220px; height: 6px; background: rgba(15,42,31,0.18); border-radius: 999px; position: relative; overflow: hidden; }
+  .timeline > i { display: block; height: 100%; background: var(--green); width: 0%; transition: width 80ms linear; }
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+  .legend { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .legend .chip { padding: 14px; border: 1px solid rgba(15,42,31,0.18); border-radius: 14px; background: var(--paper); }
+  .legend .chip .k { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); }
+  .legend .chip .v { font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1.1; margin-top: 6px; color: var(--green); }
+  .legend .chip .d { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-soft); margin-top: 6px; letter-spacing: 0.1em; }
+
+  .edit-banner {
+    margin-top: 14px; padding: 12px 16px;
+    border: 1.5px dashed var(--terracotta);
+    border-radius: 12px; background: rgba(194,90,44,0.08);
+    font-family: 'Inter'; font-size: 13px; color: var(--green); line-height: 1.5;
+    display: none;
+  }
+  .edit-banner.on { display: block; }
+  .edit-banner b { color: var(--terracotta); }
+
+  .scene-tabs { display: inline-flex; gap: 4px; background: rgba(15,42,31,0.08); border-radius: 999px; padding: 4px; }
+  .scene-tabs .stab { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; padding: 6px 14px; border-radius: 999px; border: none; background: transparent; color: var(--green); cursor: pointer; font-weight: 600; }
+  .scene-tabs .stab.active { background: var(--terracotta); color: var(--cream); }
+
+  @media (max-width: 600px) { .legend { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Reel · 1080 × 1920 (9:16) editable</h1>
+    <p>A (4 s) → crossfade 1 s → B (5,5 s) → crossfade 1 s → C (4 s). Contenido íntegro de los posts, con marco blanco delgado y centrado real en cada slide.</p>
+    <span class="tag">★ Reel IG / FB · contenido editable</span>
+  </div>
+
+  <div class="stage-shell">
+    <div class="stage-aspect" id="stage">
+      <div class="stage-frame" id="frame">
+
+        <!-- ─────────── SCENE A — Hero editorial ─────────── -->
+        <div class="scene" data-id="a">
+          <div class="post a">
+            <svg class="topo" viewBox="0 0 1080 1860" preserveAspectRatio="xMidYMid slice">
+              <g id="topoLines"></g>
+            </svg>
+            <div class="top">
+              <div class="meta"><span class="ln"></span><span contenteditable="true" style="font-size: 19px">PROTECCIÓN · SU PROPIEDAD</span></div>
+              <div class="badge" contenteditable="true" style="font-size: 28px">TER</div>
+            </div>
+            <div class="mid">
+              <div class="h1" style="text-align: justify; padding: 0px; font-size: 140px">
+                <span contenteditable="true">¿Problemas</span><br/>
+                <span contenteditable="true">con su</span><br/>
+                <em contenteditable="true">propiedad?</em>
+              </div>
+              <div class="list">
+                <div class="item" style="padding: 50px 0px 16px"><span class="n" style="font-size: 21px">01</span><span contenteditable="true" style="font-size: 46px">Demandas, desalojos y tomas</span><span class="arr">→</span></div>
+                <div class="item" style="padding: 50px 0px 16px"><span class="n" style="font-size: 21px">02</span><span contenteditable="true" style="font-size: 46px">Juicios de partición y herencias</span><span class="arr">→</span></div>
+                <div class="item" style="padding: 50px 0px 16px"><span class="n" style="font-size: 21px">03</span><span contenteditable="true" style="font-size: 46px">Litigios y regularización legal</span><span class="arr">→</span></div>
+              </div>
+            </div>
+            <div class="cta-row">
+              <div class="cta"><span contenteditable="true" style="font-size: 38px">Defender mi caso ahora</span><span class="b">→</span></div>
+              <div class="cta-side" contenteditable="true" style="font-size: 19px">Evaluación inicial<br/>sin costo</div>
+            </div>
+            <div class="phone-foot">
+              <div class="pf-l">
+                <div class="badge" style="width:64px;height:64px;border-radius:14px;font-size:22px">TER</div>
+                <div>
+                  <div class="pf-name" contenteditable="true" style="font-size: 42px">Terreno en Regla</div>
+                  <div class="pf-site" contenteditable="true" style="font-size: 23px">TERRENOENREGLA.CL 
+ÑUBLE Y BIO-BIO</div>
+                </div>
+              </div>
+              <div class="pf-r">
+                <div class="pf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="#FBF7EC"/></svg></div>
+                <div>
+                  <div class="pf-call-lbl" contenteditable="true" style="font-size: 21px">Llame ahora</div>
+                  <div class="pf-num" contenteditable="true" style="font-size: 38px">+56 9 7955 0609</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────── SCENE B — Transferencias electronicas en cuotas ─────────── -->
+        <div class="scene" data-id="b">
+          <div class="post b">
+            <div class="blue-wash"></div>
+            <div class="hdr">
+              <div class="l">
+                <div class="badge" contenteditable="true">TER</div>
+                <div>
+                  <div class="brand-name" contenteditable="true" style="font-size: 38px">Terreno en Regla</div>
+                  <div class="brand-sub" contenteditable="true" style="font-size: 22px">Honorarios accesibles</div>
+                </div>
+              </div>
+              <div class="pill" style="font-weight: 100; line-height: 1; letter-spacing: 0px; width: 0px; height: 0px; gap: 0px; opacity: 0; padding: 0px; border-radius: 0px"><span class="dot"></span><span contenteditable="true" style="font-size: 20px">
+</span></div>
+            </div>
+
+            <div class="label"><span class="ln" style="line-height: 0; letter-spacing: 0px; width: 0px; height: 0px; opacity: 0; margin: 0px"></span><span contenteditable="true" style="font-size: 21px"></span></div>
+            <div class="h1" style="margin: 120px 0px 0px">
+              <span contenteditable="true" style="font-size: 140px">Pague sus</span><br/>
+              <span contenteditable="true" style="font-size: 140px">honorarios</span><br/>
+              <em contenteditable="true" style="font-size: 140px">en cuotas.</em>
+            </div>
+
+            <div class="mp-card" style="margin: 50px 0px 0px">
+              <div class="mp-top">
+                <div class="mp-brand">
+                  <div class="mp-circle">
+                    <svg width="56" height="56" viewBox="0 0 42 42" fill="none">
+                      <path d="M8 24 C 14 30, 28 30, 34 24" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none" />
+                      <circle cx="14" cy="16" r="2.4" fill="#fff" />
+                      <circle cx="28" cy="16" r="2.4" fill="#fff" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="mp-meta-1" contenteditable="true" style="font-size: 1px">Aceptamos</div>
+                    <div class="mp-name" contenteditable="true">Mercado Pago</div>
+                  </div>
+                </div>
+                <div class="chips">
+                  <div class="chip" style="width: 100px; height: 100px"><div class="v" contenteditable="true">3</div><div class="k" contenteditable="true" style="font-size: 15px">CUOTAS</div></div>
+                  <div class="chip" style="width: 100px; height: 100px"><div class="v" contenteditable="true">6</div><div class="k" contenteditable="true" style="font-size: 15px">CUOTAS</div></div>
+                  <div class="chip" style="width: 100px; height: 100px"><div class="v" contenteditable="true">12</div><div class="k" contenteditable="true" style="font-size: 15px">CUOTAS</div></div>
+                </div>
+              </div>
+              <div class="mp-foot">
+                <div class="t" contenteditable="true" style="font-size: 33px">Pague sus honorarios <strong>hasta en 12 cuotas</strong><br/>con tarjeta de crédito.</div>
+                <div class="pin" contenteditable="true"></div>
+              </div>
+            </div>
+
+            <div class="ctaRow">
+              <div class="cta"><span contenteditable="true" style="font-size: 37px">Consultar y pagar en cuotas</span><span class="b">→</span></div>
+            </div>
+
+            <div class="phone-foot">
+              <div class="pf-l">
+                <div class="badge" style="width:64px;height:64px;border-radius:14px;font-size:22px">TER</div>
+                <div>
+                  <div class="pf-name" contenteditable="true" style="color: var(--green); font-size: 42px">Terreno en Regla</div>
+                  <div class="pf-site" contenteditable="true" style="opacity: 0.65; font-size: 23px">TERRENOENREGLA.CL 
+ÑUBLE Y BIO-BIO</div>
+                </div>
+              </div>
+              <div class="pf-r">
+                <div class="pf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="#FBF7EC"/></svg></div>
+                <div>
+                  <div class="pf-call-lbl" contenteditable="true" style="color: var(--ink-soft); font-size: 21px">Llame ahora</div>
+                  <div class="pf-num" contenteditable="true" style="color: var(--green); font-size: 38px">+56 9 7955 0609</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─────────── SCENE C — Tipográfico audaz ─────────── -->
+        <div class="scene" data-id="c">
+          <div class="post c">
+            <div class="grid"></div>
+
+            <div class="topbar">
+              <span contenteditable="true">EXP · TER—2026</span>
+              <div class="l">
+                <span contenteditable="true" style="font-size: 20px">Ñuble y Bio-Bio</span>
+                <span class="open" contenteditable="true" style="font-size: 20px">● ATENCIÓN</span>
+              </div>
+            </div>
+
+            <div class="meta"><span class="ln"></span><span contenteditable="true" style="font-size: 23px; opacity: 1">Defensa especializada en bienes raíces</span></div>
+
+            <div class="h1" style="margin: 120px 0px 0px; text-align: justify">
+              <span contenteditable="true" style="font-size: 140px">Terreno en</span><br/>
+              <em contenteditable="true" style="font-size: 140px">regla.</em>
+            </div>
+
+            <div class="idx-hdr">
+              <span contenteditable="true" style="font-size: 2px; opacity: 0">Índice de servicios</span>
+              <span contenteditable="true" style="font-size: 1px">03</span>
+            </div>
+            <div class="row" style="border-width: 1px 0px 0px; width: 908px; padding: 60px 0px 16px"><div class="ri">I.</div>   <div class="rt" contenteditable="true" style="font-size: 46px; font-family: &quot;Instrument Serif&quot;; font-weight: 400; width: 455.681px; height: 59.5556px">Demandas, desalojos y tomas</div>     <div class="rm" contenteditable="true" style="font-size: 18px">CIVIL</div></div>
+            <div class="row" style="padding: 50px 0px 16px"><div class="ri">II.</div>  <div class="rt" contenteditable="true" style="font-size: 44px; font-weight: 400; font-family: &quot;Instrument Serif&quot;; width: 455.681px; height: 59.55px">Juicios de partición y herencias</div>  <div class="rm" contenteditable="true" style="font-size: 18px">SUCESORIO</div></div>
+            <div class="row" style="padding: 50px 0px 16px"><div class="ri">III.</div> <div class="rt" contenteditable="true" style="font-size: 46px; font-weight: 400; font-family: &quot;Instrument Serif&quot;; width: 455.681px; height: 59.5556px">Litigios y regularización legal</div>   <div class="rm" contenteditable="true" style="font-size: 18px">BIENES RAÍCES</div></div>
+
+            <div class="mp-note" style="font-size: 30px; padding: 35px 20px">
+              <div class="ico" style="background-color: rgb(255, 170, 46)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 14 C 8 18, 16 18, 19 14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" /><circle cx="9" cy="10" r="1.5" fill="#fff" /><circle cx="15" cy="10" r="1.5" fill="#fff" /></svg></div>
+              <div class="t" contenteditable="true" style="font-size: 36px; font-family: Inter">También aceptamos <strong style="color: rgb(255, 170, 46); font-family: Manrope">Transferencias Electrónicas.</strong></div>
+            </div>
+
+            <div class="ctaRow">
+              <div class="cta">
+                <div>
+                  <div class="k" contenteditable="true" style="font-size: 1px">Acción inmediata</div>
+                  <div class="v" contenteditable="true" style="font-size: 39px; font-family: Manrope; line-height: 1; font-weight: 700">Defender mi caso</div>
+                </div>
+                <div class="arr" style="width: 18.1111px; height: 3.2222px; border-radius: 4px">↗</div>
+              </div>
+            </div>
+
+            <div class="phone-foot">
+              <div class="pf-l">
+                <div class="badge" style="width:64px;height:64px;border-radius:14px;background:var(--cream);color:var(--green);display:grid;place-items:center;font-family:'Manrope';font-weight:800;font-size:22px;letter-spacing:0.04em">TER</div>
+                <div>
+                  <div class="pf-name" contenteditable="true" style="font-size: 42px">Terreno en Regla</div>
+                  <div class="pf-site" contenteditable="true" style="font-size: 23px">TERRENOENREGLA.CL 
+ÑUBLE Y BIO-BIO</div>
+                </div>
+              </div>
+              <div class="pf-r">
+                <div class="pf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="#FBF7EC"/></svg></div>
+                <div>
+                  <div class="pf-call-lbl" contenteditable="true" style="font-size: 21px">Llame ahora</div>
+                  <div class="pf-num" contenteditable="true" style="font-size: 38px">+56 9 7955 0609</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="controls" id="topControls">
+    <button class="btn primary" id="playBtn">▶ Play</button>
+    <button class="btn" id="restartBtn">↻ Reiniciar</button>
+    <div class="scene-tabs" id="sceneTabs">
+      <button class="stab" data-scene="a">A</button>
+      <button class="stab" data-scene="b">B</button>
+      <button class="stab" data-scene="c">C</button>
+    </div>
+    <div class="timeline"><i id="bar"></i></div>
+    <div class="meta" id="time">0.0 / 13.5 s</div>
+  </div>
+
+  <div class="edit-banner on" id="editBanner">
+    <b>Modo edición siempre activo</b> — pulsa <b>A / B / C</b> para fijar un slide, luego haz <b>clic en cualquier texto</b> y edita directamente. Los cambios se guardan automáticamente.
+  </div>
+
+  <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <button class="btn dark" id="downloadBtn">↓ Descargar reel (HTML standalone)</button>
+    <button class="btn" id="resetBtn">↺ Restaurar texto original</button>
+  </div>
+
+  <div class="legend">
+    <div class="chip">
+      <div class="k">00.0 → 04.0</div>
+      <div class="v">A · Hero editorial</div>
+      <div class="d">DURACIÓN 4,0 s</div>
+    </div>
+    <div class="chip">
+      <div class="k">04.0 → 09.5</div>
+      <div class="v">B · Honorarios en cuotas</div>
+      <div class="d">DURACIÓN 5,5 s ★</div>
+    </div>
+    <div class="chip">
+      <div class="k">09.5 → 13.5</div>
+      <div class="v">C · Servicios tipográficos</div>
+      <div class="d">DURACIÓN 4,0 s</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Topographic lines for scene A — drawn into the svg #topoLines */
+  (function () {
+    const g = document.querySelector('#topoLines');
+    if (!g) return;
+    let svgPaths = '';
+    for (let i = 0; i < 28; i++) {
+      const y = 80 + i * 64;
+      svgPaths += `<path d="M -40 ${y} Q 270 ${y - 50}, 540 ${y + 20} T 1120 ${y - 20}" stroke="#F4EFE3" stroke-width="1" fill="none" />`;
+    }
+    g.innerHTML = svgPaths;
+  })();
+
+  /* ── Scale stage 1080×1920 to fit container */
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  function fit() {
+    const scale = stage.clientWidth / 1080;
+    frame.style.transform = `scale(${scale})`;
+  }
+  new ResizeObserver(fit).observe(stage);
+  fit();
+
+  /* ── Animation timeline */
+  const TIMELINE = [
+    { id: 'a', show: 0.0,  hide: 4.5  },
+    { id: 'b', show: 3.5,  hide: 9.5  },
+    { id: 'c', show: 8.5,  hide: 13.5 },
+  ];
+  const TOTAL = 13.5;
+
+  const scenes = Object.fromEntries(
+    [...document.querySelectorAll('.scene')].map(el => [el.dataset.id, el])
+  );
+
+  let t0 = null, raf = null, playing = false;
+  const bar = document.getElementById('bar');
+  const timeLabel = document.getElementById('time');
+  const playBtn = document.getElementById('playBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const editBtn = { classList: { contains: () => false } }; // legacy stub (now unused)
+  const editBanner = document.getElementById('editBanner');
+
+  function setVisibility(t) {
+    for (const seg of TIMELINE) {
+      const on = t >= seg.show && t < seg.hide;
+      scenes[seg.id].classList.toggle('is-on', on);
+    }
+    bar.style.width = `${Math.min(100, (t / TOTAL) * 100)}%`;
+    timeLabel.textContent = `${t.toFixed(1)} / ${TOTAL.toFixed(1)} s`;
+  }
+  function tick(now) {
+    if (t0 == null) t0 = now;
+    const t = (now - t0) / 1000;
+    if (t >= TOTAL) { t0 = now; setVisibility(0); raf = requestAnimationFrame(tick); return; }
+    setVisibility(t);
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (playing) return;
+    clearActiveTab();
+    playing = true; t0 = null;
+    playBtn.textContent = '⏸ Pause';
+    raf = requestAnimationFrame(tick);
+  }
+  function pause() { playing = false; cancelAnimationFrame(raf); playBtn.textContent = '▶ Play'; }
+  playBtn.addEventListener('click', () => playing ? pause() : play());
+  restartBtn.addEventListener('click', () => { pause(); setVisibility(0); t0 = null; clearActiveTab(); play(); });
+
+  /* ── Scene tabs (always visible): pause + show one scene at a time for direct editing */
+  const tabs = document.querySelectorAll('#sceneTabs .stab');
+  function clearActiveTab() { tabs.forEach(t => t.classList.remove('active')); }
+  function showScene(id) {
+    pause();
+    for (const sid in scenes) scenes[sid].classList.toggle('is-on', sid === id);
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.scene === id));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => showScene(t.dataset.scene)));
+
+  /* ── Persist edited text to localStorage */
+  const STORAGE_KEY = 'terreno-reel-edits';
+  function persist() {
+    const data = {};
+    document.querySelectorAll('[data-edit-key]').forEach(el => {
+      data[el.dataset.editKey] = el.innerHTML;
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function restore() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+    if (!data) return;
+    document.querySelectorAll('[data-edit-key]').forEach(el => {
+      if (data[el.dataset.editKey] != null) el.innerHTML = data[el.dataset.editKey];
+    });
+  }
+  // Tag each editable element + auto-pause when user starts editing
+  document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+    el.dataset.editKey = `e${i}`;
+    el.dataset.editOrig = el.innerHTML;
+    el.addEventListener('focus', () => {
+      pause();
+      // Find which scene this element belongs to and pin it
+      const scene = el.closest('.scene');
+      if (scene) showScene(scene.dataset.id);
+    });
+    el.addEventListener('input', () => { persist(); });
+    // Prevent line breaks on Enter (most fields are single-line); allow shift+Enter for breaks
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        el.blur();
+      }
+    });
+  });
+  restore();
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if (!confirm('¿Restaurar todo el texto original?')) return;
+    document.querySelectorAll('[data-edit-orig]').forEach(el => el.innerHTML = el.dataset.editOrig);
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  });
+
+  /* ── Start playing */
+  setVisibility(0);
+  play();
+
+  /* ── Standalone download */
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    let html = document.documentElement.outerHTML;
+    // Strip the controls/banner/legend (everything in .wrap after .stage-shell)
+    html = html.replace(/<div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">[\s\S]*?<\/div>/, '');
+    const blob = new Blob(['<!doctype html>\n', html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'terreno-reel-1080x1920-editable.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>
+</body>
+</html>
